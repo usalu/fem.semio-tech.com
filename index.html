@@ -1,99 +1,144 @@
 <!doctype html>
-<html lang="und">
+<html lang="mul">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>semio FEM</title>
-  <link rel="icon" href="./2d/🛡️favicon.svg" type="image/svg+xml">
-  <style>
-    @font-face {
-      font-family: Anta;
-      src: url("./2d/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
-      font-display: swap;
-    }
-    :root {
-      color-scheme: light dark;
-      --surface: #f7f3e3;
-      --ink: #001117;
-      --muted: #3e494a;
-      --line: #c9c8bd;
-      --panel: #f0ecdd;
-      --primary: #ff344f;
-      --secondary: #34d1bf;
-      --focus: #a60009;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --surface: #001117; --ink: #f7f3e3; --muted: #d3d2c5; --line: #3e494a; --panel: #0c1c21; --focus: #34d1bf; }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background-color: var(--surface); color: var(--ink); font-family: Anta, system-ui, sans-serif; line-height: 1.5; }
-    header { border-bottom: 1px solid var(--line); background: var(--panel); }
-    .brand { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
-    .brand img { display: block; width: 1.875rem; height: 1.875rem; }
-    .brand span { padding-inline-start: .75rem; border-inline-start: 1px solid var(--line); color: var(--muted); }
-    main { max-width: 76rem; margin-inline: auto; padding: clamp(2.5rem, 9vh, 7rem) clamp(1rem, 4vw, 3rem) 4rem; }
-    h1 { font-size: clamp(3rem, 10vw, 7rem); font-weight: normal; line-height: .96; letter-spacing: -.055em; margin: 0 0 1.25rem; }
-    .intro { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; color: var(--muted); margin: 0 0 clamp(2rem, 5vw, 4rem); }
-    .workspaces { border: 1px solid var(--line); }
-    section + section { border-top: 1px solid var(--line); }
-    section { display: grid; grid-template-columns: minmax(7.5rem, 1fr) repeat(2, minmax(0, 3fr)); }
-    h2 { font-size: .875rem; font-weight: normal; color: var(--muted); background: var(--panel); margin: 0; padding: 1rem; }
-    .workspace {
-      --indicator: var(--primary);
-      --glyph: url("./2d/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg");
-      position: relative; display: grid; align-content: space-between; gap: 1.75rem;
-      min-height: 10rem; padding: clamp(.875rem, 2.5vw, 1.75rem);
-      border-inline-start: 1px solid var(--line); color: var(--ink); text-decoration: none;
-      transition: background-color 140ms ease;
-    }
-    .workspace.spatial { --indicator: var(--secondary); --glyph: url("./2d/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg"); }
-    .workspace:hover, .workspace:focus-visible { background-color: var(--panel); }
-    .workspace:focus-visible { z-index: 1; outline: 2px solid var(--focus); outline-offset: -2px; }
-    .chip, .arrow { display: inline-flex; align-items: center; }
-    .chip { justify-self: start; gap: .55rem; background: var(--panel); border: 1px solid var(--line); padding: .25rem .55rem; }
-    .chip::before { content: ""; width: 1rem; height: 1rem; background: currentColor; mask: var(--glyph) center / contain no-repeat; }
-    .arrow { position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; width: 1rem; height: 1rem; background: var(--muted); mask: url("./2d/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg") center / contain no-repeat; }
-    .workspace::after { content: ""; position: absolute; inset: auto auto 0 0; width: 2rem; height: 3px; background: var(--indicator); }
-    .card-label { display: block; font-size: clamp(1rem, 2.4vw, 1.7rem); line-height: 1.15; }
-    .card-detail { display: block; color: var(--muted); font-size: .875rem; margin-block-start: .35rem; }
-    @media (max-width: 42rem) {
-      section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      h2 { grid-column: 1 / -1; padding: .55rem .875rem; border-bottom: 1px solid var(--line); }
-      .workspace:first-of-type { border-inline-start: 0; }
-      .workspace { min-height: 9.5rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { .workspace { transition: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>semio FEM · Structural analysis in the browser · Statik im Browser</title>
+<meta name="description" content="2D and 3D structural analysis (finite element method) that runs entirely in your browser. 2D- und 3D-Statik (Finite-Elemente-Methode) direkt im Browser.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anta;src:url("/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;--surface:#f7f3e3;--ink:#001117;--muted:#3e494a;--line:#c9c8bd;--panel:#f0ecdd;--primary:#ff344f;--secondary:#34d1bf;--focus:#a60009}
+@media (prefers-color-scheme:dark){:root{--surface:#001117;--ink:#f7f3e3;--muted:#d3d2c5;--line:#3e494a;--panel:#0c1c21;--focus:#34d1bf}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:Anta,system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-underline-offset:.2em}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.bar,main{max-width:76rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.bar{display:flex;align-items:center;gap:.75rem;min-height:3.25rem}
+.bar img{display:block;width:1.875rem;height:1.875rem}
+.bar .product{padding-inline-start:.75rem;border-inline-start:1px solid var(--line);color:var(--muted)}
+nav{margin-inline-start:auto;display:flex}
+nav button{font:inherit;color:inherit;background:none;border:1px solid var(--line);min-width:2.75rem;min-height:2.75rem;cursor:pointer}
+nav button+button{border-inline-start:0}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+main{padding-block:clamp(1.5rem,5vh,6rem) 2rem}
+h1{margin:0 0 1rem;font-size:clamp(3rem,9vw,6rem);font-weight:normal;line-height:.96;letter-spacing:-.055em}
+.intro{max-width:44rem;margin:0 0 clamp(1.5rem,4vw,3rem);color:var(--muted)}
+.intro strong{display:block;font-weight:normal;color:var(--ink);font-size:1.25rem}
+.notice{margin:0 0 1.5rem;border:2px solid var(--primary);padding:.75rem 1rem}
+.notice span{display:block}
+.workspaces{border:1px solid var(--line)}
+section+section{border-top:1px solid var(--line)}
+section{display:grid;grid-template-columns:minmax(9rem,1fr) repeat(2,minmax(0,3fr))}
+h2{margin:0;padding:1rem;background:var(--panel);color:var(--muted);font-size:.875rem;font-weight:normal;overflow-wrap:anywhere}
+.workspace{--indicator:var(--primary);--glyph:url("/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg");position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:1.25rem;min-height:12rem;padding:clamp(.875rem,2.5vw,1.75rem);border-inline-start:1px solid var(--line);transition:background-color 140ms ease}
+.spatial{--indicator:var(--secondary);--glyph:url("/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg")}
+.workspace:hover,.workspace:focus-within{background:var(--panel)}
+.workspace::before{content:"";position:absolute;inset:auto auto 0 0;width:2rem;height:3px;background:var(--indicator)}
+.chip{justify-self:start;display:inline-flex;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--line);padding:.25rem .55rem}
+.chip::before{content:"";width:1rem;height:1rem;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+.arrow{position:absolute;inset-block-start:1rem;inset-inline-end:1rem;width:1rem;height:1rem;background:var(--muted);mask:url("/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg") center/contain no-repeat}
+.preview{margin:0;border:1px solid var(--line);background:#f0ecdd;overflow:hidden}
+.preview img{display:block;width:100%;height:auto;aspect-ratio:38/25;object-fit:cover}
+.open{align-self:end;text-decoration:none}
+.open::after{content:"";position:absolute;inset:0}
+.open:focus-visible{outline:none}
+.open:focus-visible::after{outline:2px solid var(--focus);outline-offset:-2px}
+.label{display:block;font-size:clamp(1rem,2.4vw,1.7rem);line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.detail{display:block;margin-block-start:.35rem;color:var(--muted);font-size:.875rem}
+.view{position:relative;justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;margin-block:-.5rem;font-size:.875rem}
+.view:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.terms{margin-block-start:1.5rem;max-width:44rem;color:var(--muted);font-size:.875rem}
+.terms p{margin:0 0 .5rem}
+@media (max-width:42rem){
+section{grid-template-columns:repeat(2,minmax(0,1fr))}
+h2{grid-column:1/-1;padding:.55rem .875rem;border-bottom:1px solid var(--line)}
+h2+.workspace{border-inline-start:0}
+}
+@media (prefers-reduced-motion:reduce){.workspace{transition:none}}
+@media (forced-colors:active){
+.chip::before,.arrow{forced-color-adjust:none;background:CanvasText}
+}
+</style>
 </head>
 <body>
-  <header><div class="brand"><img src="./2d/🛡️favicon.svg" alt="" width="30" height="30">semio<span>FEM</span></div></header>
-  <main>
-    <h1>FEM</h1>
-    <p class="intro"><span lang="en">Finite element analysis</span><span lang="de">Finite-Elemente-Analyse</span></p>
-    <div class="workspaces">
-      <section lang="en" aria-labelledby="en-title">
-        <h2 id="en-title">English</h2>
-        <a class="workspace" href="./2d/" aria-labelledby="en-planar-kind en-planar-title" aria-describedby="en-planar-detail">
-          <span class="chip" id="en-planar-kind">2D</span><span class="arrow" aria-hidden="true"></span>
-          <span><span class="card-label" id="en-planar-title">Planar structures</span><span class="card-detail" id="en-planar-detail">Frames and regions</span></span>
-        </a>
-        <a class="workspace spatial" href="./3d/" aria-labelledby="en-spatial-kind en-spatial-title" aria-describedby="en-spatial-detail">
-          <span class="chip" id="en-spatial-kind">3D</span><span class="arrow" aria-hidden="true"></span>
-          <span><span class="card-label" id="en-spatial-title">Spatial structures</span><span class="card-detail" id="en-spatial-detail">Frames and solids</span></span>
-        </a>
-      </section>
-      <section lang="de" aria-labelledby="de-title">
-        <h2 id="de-title">Deutsch</h2>
-        <a class="workspace" href="./2d/" aria-labelledby="de-planar-kind de-planar-title" aria-describedby="de-planar-detail">
-          <span class="chip" id="de-planar-kind">2D</span><span class="arrow" aria-hidden="true"></span>
-          <span><span class="card-label" id="de-planar-title">Ebene Tragwerke</span><span class="card-detail" id="de-planar-detail">Stabwerke und Flächen</span></span>
-        </a>
-        <a class="workspace spatial" href="./3d/" aria-labelledby="de-spatial-kind de-spatial-title" aria-describedby="de-spatial-detail">
-          <span class="chip" id="de-spatial-kind">3D</span><span class="arrow" aria-hidden="true"></span>
-          <span><span class="card-label" id="de-spatial-title">Räumliche Tragwerke</span><span class="card-detail" id="de-spatial-detail">Stabwerke und Volumenkörper</span></span>
-        </a>
-      </section>
-    </div>
-  </main>
+<header><div class="bar"><img src="/favicon.svg" alt="" width="30" height="30">semio<span class="product">FEM</span><nav aria-label="Language · Sprache" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="de" lang="de" aria-label="Deutsch">DE</button></nav></div></header>
+<main>
+<h1>FEM</h1>
+<!--notice-->
+<p class="intro" lang="en"><strong>Finite element analysis</strong>Structural analysis with the finite element method. Model nodes, members, supports and loads, then see deformations, reactions and internal forces.</p>
+<p class="intro" lang="de"><strong>Finite-Elemente-Analyse</strong>Statik mit der Finite-Elemente-Methode. Knoten, Stäbe, Lager und Lasten modellieren und Verformungen, Auflagerkräfte und Schnittgrößen ansehen.</p>
+<div class="workspaces">
+<section lang="en" aria-labelledby="en-title">
+<h2 id="en-title">Workspaces</h2>
+<div class="workspace">
+<span class="chip" id="en-planar-kind">2D</span><span class="arrow" aria-hidden="true"></span>
+<figure class="preview"><img src="/previews/2d.webp" width="760" height="500" alt="A planar frame with supports and applied loads"></figure>
+<a class="open" href="/2d/" aria-labelledby="en-planar-kind en-planar-title" aria-describedby="en-planar-detail"><span class="label" id="en-planar-title">Planar structures</span><span class="detail" id="en-planar-detail">Plane frames, trusses and plates</span></a>
+<a class="view" href="/2d/?role=viewer" aria-label="View only: 2D">View only</a>
+</div>
+<div class="workspace spatial">
+<span class="chip" id="en-spatial-kind">3D</span><span class="arrow" aria-hidden="true"></span>
+<figure class="preview"><img src="/previews/3d.webp" width="760" height="500" alt="A spatial frame with supports and applied loads"></figure>
+<a class="open" href="/3d/" aria-labelledby="en-spatial-kind en-spatial-title" aria-describedby="en-spatial-detail"><span class="label" id="en-spatial-title">Spatial structures</span><span class="detail" id="en-spatial-detail">Spatial frames and solid bodies</span></a>
+<a class="view" href="/3d/?role=viewer" aria-label="View only: 3D">View only</a>
+</div>
+</section>
+<section lang="de" aria-labelledby="de-title">
+<h2 id="de-title">Arbeitsbereiche</h2>
+<div class="workspace">
+<span class="chip" id="de-planar-kind">2D</span><span class="arrow" aria-hidden="true"></span>
+<figure class="preview"><img src="/previews/2d.webp" width="760" height="500" alt="Ein ebener Rahmen mit Lagern und Lasten"></figure>
+<a class="open" href="/2d/" aria-labelledby="de-planar-kind de-planar-title" aria-describedby="de-planar-detail"><span class="label" id="de-planar-title">Ebene Tragwerke</span><span class="detail" id="de-planar-detail">Ebene Rahmen, Fachwerke und Scheiben</span></a>
+<a class="view" href="/2d/?role=viewer" aria-label="Nur ansehen: 2D">Nur ansehen</a>
+</div>
+<div class="workspace spatial">
+<span class="chip" id="de-spatial-kind">3D</span><span class="arrow" aria-hidden="true"></span>
+<figure class="preview"><img src="/previews/3d.webp" width="760" height="500" alt="Ein räumlicher Rahmen mit Lagern und Lasten"></figure>
+<a class="open" href="/3d/" aria-labelledby="de-spatial-kind de-spatial-title" aria-describedby="de-spatial-detail"><span class="label" id="de-spatial-title">Räumliche Tragwerke</span><span class="detail" id="de-spatial-detail">Räumliche Stabwerke und Volumenkörper</span></a>
+<a class="view" href="/3d/?role=viewer" aria-label="Nur ansehen: 3D">Nur ansehen</a>
+</div>
+</section>
+</div>
+<div class="terms">
+<p lang="en">Everything is computed and stored in your browser; nothing is sent to a server. Export your model to keep a copy of it.</p>
+<p lang="de">Alles wird in deinem Browser gerechnet und gespeichert; nichts wird an einen Server gesendet. Exportiere dein Modell, um eine Kopie davon zu behalten.</p>
+<p lang="en">The first visit downloads the solver (about 26 MB). A computer with a current browser is recommended.</p>
+<p lang="de">Beim ersten Besuch wird der Rechenkern geladen (etwa 26 MB). Empfohlen ist ein Computer mit aktuellem Browser.</p>
+</div>
+</main>
+<script>
+(function () {
+  const root = document.documentElement, nav = document.querySelector("nav"), kept = "semio.site.language";
+  const titles = { en: "semio FEM · Structural analysis in the browser", de: "semio FEM · Statik im Browser" };
+  const show = (language, explicit = false) => {
+    if (explicit) for (const link of document.querySelectorAll(".workspace a")) {
+      const url = new URL(link.href);
+      url.searchParams.set("siteLocale", language);
+      link.href = url.pathname + url.search + url.hash;
+    }
+    root.lang = language;
+    for (const element of document.querySelectorAll("main [lang]")) element.hidden = element.lang !== language;
+    for (const button of nav.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    document.title = titles[language];
+  };
+  let stored;
+  try { stored = localStorage.getItem(kept); } catch (error) {}
+  const chosen = [stored, ...(navigator.languages || [navigator.language])].map((tag) => String(tag).split("-", 1)[0].toLowerCase()).find((tag) => tag in titles);
+  nav.hidden = false;
+  nav.addEventListener("click", (event) => {
+    const language = event.target.dataset.language;
+    if (!language) return;
+    try { localStorage.setItem(kept, language); } catch (error) {}
+    show(language, true);
+  });
+  if (chosen) show(chosen, Object.hasOwn(titles, stored));
+})();
+</script>
 </body>
 </html>

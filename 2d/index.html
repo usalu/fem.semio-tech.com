@@ -1,24 +1,191 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>semio · os</title>
-    <link rel="icon" href="./🛡️favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./🔖️favicon.ico" sizes="any" />
+    <title>FEM 2D</title>
+    <meta name="description" content="2D frame analysis in your browser. 2D-Stabwerksberechnung im Browser.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <script>(function(){var last="";function sync(){var vv=window.visualViewport;var h=vv&&vv.height>0?vv.height:window.innerHeight;if(!(h>0)||!isFinite(h))return;var px=Math.round(h)+"px";if(px===last)return;last=px;document.documentElement.style.setProperty("--ui-available-height",px)}sync();var vv=window.visualViewport;if(vv&&vv.addEventListener){vv.addEventListener("resize",sync);vv.addEventListener("scroll",sync)}window.addEventListener("resize",sync);window.addEventListener("orientationchange",sync)})();</script>
     <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
-    <script type="module" crossorigin src="/2d/🧶️bundles/entry-Dg95NF8g.js"></script>
-    <link rel="modulepreload" crossorigin href="/2d/🧶️bundles/chunk-CWt9y4vE.js">
-    <link rel="modulepreload" crossorigin href="/2d/🧶️bundles/chunk-BGSXRGod.js">
-    <link rel="modulepreload" crossorigin href="/2d/🧶️bundles/chunk-B4MULlUq.js">
-    <link rel="stylesheet" crossorigin href="/2d/🧶️bundles/asset-DbLcALqs.css">
+    
+    <link rel="stylesheet" crossorigin href="/bundles/SxuD-EZ_f1WpZtEa.css">
+    <link rel="stylesheet" crossorigin href="/bundles/DBCWd3SYETffnYl3.css">
   </head>
   <body>
     <div id="root"></div>
     <script>(function(){function reveal(){document.documentElement.dataset.semioStyled="ready"}var link=document.getElementById("semio-play-styles");if(link){if(link.sheet)reveal();else link.addEventListener("load",reveal,{once:true})}else{reveal()}setTimeout(reveal,8000)})();</script>
     <script>(function(){var texts={"en":{"failed":"The app could not load. Check your connection and reload.","slow":"Still loading…","reload":"Reload"},"de":{"failed":"Die App konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.","slow":"Wird noch geladen …","reload":"Neu laden"}},key="semio.boot.reloaded",root=document.getElementById("root");if(!root)return;var own=String(navigator.languages&&navigator.languages[0]||navigator.language||"").toLowerCase().split("-")[0],languages=texts[own]?[own]:Object.keys(texts),initial=Array.prototype.slice.call(root.children),box=null,over=false,timer,observer;function started(){return Array.prototype.some.call(root.children,function(child){return initial.indexOf(child)<0})}function stop(){over=true;clearTimeout(timer);observer.disconnect();removeEventListener("error",onError,true);removeEventListener("unhandledrejection",fail);removeEventListener("vite:preloadError",fail);if(box)box.remove();try{sessionStorage.removeItem(key)}catch(error){}}function show(state){if(!box){box=document.createElement("div");box.setAttribute("role","alert");box.setAttribute("data-semio-boot-fallback","");box.style.cssText="visibility:visible;position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;font:16px system-ui,sans-serif;background:#f7f3e3;color:#001117";document.body.appendChild(box)}box.textContent="";box.setAttribute("data-state",state);languages.forEach(function(language){var line=document.createElement("p");line.lang=language;line.style.margin="0";line.textContent=texts[language][state];box.appendChild(line)});var button=document.createElement("button");button.type="button";button.style.cssText="font:inherit;padding:8px 16px;border:2px solid #001117;border-radius:6px;background:#fff;color:#001117;cursor:pointer";button.textContent=languages.map(function(language){return texts[language].reload}).join(" · ");button.onclick=function(){location.reload()};box.appendChild(button);if(state==="failed")button.focus()}function fail(){if(over)return;if(started()){stop();return}var reloaded=true;try{reloaded=sessionStorage.getItem(key)==="1";if(!reloaded)sessionStorage.setItem(key,"1")}catch(error){reloaded=true}if(!reloaded){over=true;location.reload();return}show("failed")}function onError(event){if(event.target===window||event.target&&event.target.tagName==="SCRIPT")fail()}addEventListener("error",onError,true);addEventListener("unhandledrejection",fail);addEventListener("vite:preloadError",fail);observer=new MutationObserver(function(){if(started())stop()});observer.observe(root,{childList:true});timer=setTimeout(function(){if(started())stop();else if(!box)show("slow")},30000)})();</script>
+  <script>window.__semioVariant="fem2d";window.__semioAppId=new URLSearchParams(location.search).get("role")==="viewer"?undefined:"s.fem.fem2d@1/*#editor";window.__semioSite={"entry":"/bundles/CAIhJQgjBSs__ivS.js","cores":[{"url":"/m-988e7eb37b8e/🏗️fem/semio_hub_fem_component.core.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b","bytes":27074708},{"url":"/m-988e7eb37b8e/🏗️fem/semio_hub_fem_component.core2.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b","bytes":493},{"url":"/m-988e7eb37b8e/🏗️fem/semio_hub_fem_component.core3.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b","bytes":274}],"workerId":"dbadcc0495d2ef0b7fd0d0cd10b3bd3efd146fb2566987a9c5d0fb372091250c"};
+/** 🚚️ Gate of an editor page: checks the browser, then starts the app and, beside it, downloads and compiles the solver core with progress. */
+(function () {
+  const site = window.__semioSite;
+  const texts = {
+    en: { loading: "Loading the FEM solver …", starting: "Starting …", failed: "The download failed. Check your connection and try again.", unsupported: "This browser cannot run the app. Please use a current version of Chrome, Edge, Firefox or Safari.", missing: "Missing: ", retry: "Try again", cancel: "Cancel and return to overview", of: "of" },
+    de: { loading: "FEM-Rechenkern wird geladen …", starting: "Wird gestartet …", failed: "Der Download ist fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.", unsupported: "Dieser Browser kann die App nicht ausführen. Bitte verwende eine aktuelle Version von Chrome, Edge, Firefox oder Safari.", missing: "Es fehlt: ", retry: "Erneut versuchen", cancel: "Abbrechen und zur Übersicht", of: "von" },
+  };
+  let preference;
+  try { preference = localStorage.getItem("semio.site.language"); } catch {}
+  const requested = new URLSearchParams(location.search).getAll("siteLocale");
+  const explicit = requested.length === 1 && Object.hasOwn(texts, requested[0]) ? requested[0] : undefined;
+  const language = explicit ?? [preference, ...(navigator.languages || [navigator.language])].map((tag) => String(tag).split("-", 1)[0].toLowerCase()).find((tag) => Object.hasOwn(texts, tag));
+  const shown = language ? [language] : ["en", "de"];
+  const say = (key) => shown.map((tag) => texts[tag][key]).join(" / ");
+  const box = document.createElement("div");
+  box.id = "site-gate";
+  box.lang = language ?? "mul";
+  box.setAttribute("role", "status");
+  box.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:center;padding:1.5rem;text-align:center;font-family:system-ui,sans-serif;visibility:visible";
+  /* The page head already painted the body in the visitor's theme. */
+  const painted = getComputedStyle(document.body);
+  box.style.background = painted.backgroundColor;
+  box.style.color = painted.color;
+  const line = document.createElement("p");
+  const bar = document.createElement("progress");
+  bar.setAttribute("aria-label", say("loading"));
+  bar.style.width = "min(20rem,80vw)";
+  const detail = document.createElement("p");
+  detail.setAttribute("aria-hidden", "true");
+  box.append(line, bar, detail);
+  document.body.append(box);
+  const missing = [
+    ["WebAssembly", typeof WebAssembly === "object" && typeof WebAssembly.compileStreaming === "function"],
+    ["DecompressionStream", typeof DecompressionStream === "function"],
+    ["Web Workers", typeof Worker === "function"],
+    ["IndexedDB", typeof indexedDB === "object"],
+    ["Web Locks", typeof navigator.locks === "object"],
+  ].filter((entry) => !entry[1]).map((entry) => entry[0]);
+  if (missing.length) {
+    line.textContent = say("unsupported");
+    detail.textContent = say("missing") + missing.join(", ");
+    detail.removeAttribute("aria-hidden");
+    bar.remove();
+    return;
+  }
+  const megabytes = (bytes) => (bytes / 1048576).toFixed(1) + " MB";
+  const total = site.cores.reduce((sum, core) => sum + core.bytes, 0);
+  /** 🚀️ Streams each core into its compiler and shares the module promises with the app entry. */
+  function download(signal) {
+    bar.max = total;
+    bar.value = 0;
+    let received = 0;
+    let remaining = site.cores.length;
+    const preloads = (window.__semioCoreModulePreloads = site.cores.map((core) => {
+      const counted = new TransformStream({
+        transform(chunk, controller) {
+          received += chunk.byteLength;
+          bar.value = received;
+          detail.textContent = megabytes(Math.min(received, total)) + " " + say("of") + " " + megabytes(total);
+          controller.enqueue(chunk);
+        },
+        flush() {
+          remaining -= 1;
+          if (!remaining && !signal.aborted) line.textContent = say("starting");
+        },
+      });
+      const compiling = fetch(core.url, { signal }).then((response) => {
+        if (!response.ok || !response.body) throw new Error(response.status + " " + core.url);
+        const bytes = response.body.pipeThrough(counted);
+        return WebAssembly.compileStreaming(new Response(core.url.includes(".wasm.gz.bin") ? bytes.pipeThrough(new DecompressionStream("gzip")) : bytes, { headers: { "Content-Type": "application/wasm" } }));
+      });
+      return [new URL(core.url, location.href).href, compiling];
+    }));
+    return Promise.all(preloads.map(([, compiling]) => compiling));
+  }
+  /** 📴️ The worker that keeps the site usable offline; a browser without one, or one that takes too long, loads without it. */
+  const offline = () => {
+    const workers = navigator.serviceWorker;
+    if (!workers) return Promise.resolve();
+    return new Promise((resolve) => {
+      const ports = new Set();
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(deadline);
+        workers.removeEventListener("controllerchange", check);
+        for (const port of ports) port.close();
+        resolve();
+      };
+      const check = () => {
+        const controller = workers.controller;
+        if (!controller || done) return;
+        if (!site.workerId) return finish();
+        try {
+          const channel = new MessageChannel();
+          ports.add(channel.port1);
+          ports.add(channel.port2);
+          channel.port1.onmessage = (event) => { if (workers.controller === controller && event.data === site.workerId) finish(); };
+          controller.postMessage([], [channel.port2]);
+        } catch {}
+      };
+      const deadline = setTimeout(finish, 3000);
+      workers.addEventListener("controllerchange", check);
+      try { workers.register("/sw.js").then(check, finish); } catch { finish(); }
+      check();
+    });
+  };
+  function start() {
+    line.textContent = say("loading");
+    bar.hidden = false;
+    const transfers = new AbortController();
+    let coreWorker;
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = say("cancel");
+    cancel.style.cssText = "font:inherit;padding:.5rem 1.25rem;cursor:pointer";
+    cancel.addEventListener("click", () => {
+      transfers.abort();
+      const currentWorker = navigator.serviceWorker?.controller;
+      for (const worker of new Set([coreWorker, currentWorker])) {
+        try { worker?.postMessage({ kind: "cancel-core-startup" }); } catch {}
+      }
+      location.assign("/");
+    });
+    box.append(cancel);
+    offline().then(() => {
+      if (transfers.signal.aborted) return;
+      /* What the worker saw go by is in the offline copy already. */
+      coreWorker = navigator.serviceWorker?.controller;
+      const seen = coreWorker ? site.cores.map((core) => new URL(core.url, location.href).href) : [];
+      const compiling = download(transfers.signal);
+      const script = document.createElement("script");
+      script.type = "module";
+      script.crossOrigin = "anonymous";
+      script.src = site.entry;
+      const started = new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(script);
+      });
+      document.body.append(script);
+      Promise.all([compiling, started]).then(() => {
+        if (transfers.signal.aborted) return;
+        box.remove();
+        navigator.serviceWorker?.ready.then((registration) => registration.active?.postMessage(performance.getEntriesByType("resource").map((entry) => entry.name).filter((name) => !seen.includes(name))));
+      }, () => {
+        if (transfers.signal.aborted) return;
+        transfers.abort();
+        failed();
+      });
+    });
+  }
+  function failed() {
+    line.textContent = say("failed");
+    detail.textContent = "";
+    bar.hidden = true;
+    const button = document.createElement("button");
+    button.textContent = say("retry");
+    button.style.cssText = "font:inherit;padding:.5rem 1.25rem;cursor:pointer";
+    button.onclick = () => location.reload();
+    box.append(button);
+    button.focus();
+  }
+  start();
+})();
+</script>
   </body>
 </html>
