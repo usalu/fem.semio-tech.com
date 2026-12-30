@@ -1,12 +1,14 @@
 /** 📴️ Keeps an offline copy and revalidates mutable URLs before using the browser’s HTTP cache. */
-const CACHE = "fem-f25668add04d";
-const ARTIFACT = "988e7eb37b8e";
+const CACHE = "fem-10f7ebbbb3f5";
+const ARTIFACT = "0dcb5fd62677";
 const ASSETS = "fem-assets-" + ARTIFACT;
-const CORES = {"/m-988e7eb37b8e/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b":{"slot":0,"digest":"4c44f43ec213fcc5607cb24a065ca6b0601e62449e3bbb0be39d625d88e6ffca"},"/m-988e7eb37b8e/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b":{"slot":1,"digest":"3d49e5d130dbf300e8e97ccafc6418d69a91bd7cdc37a12a41d156e7a25896bf"},"/m-988e7eb37b8e/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=edbb220b7a648e2cda3a8446a660399b":{"slot":2,"digest":"b9db94f44aa79df2b53220e7ad8cc647e4b0bf77fb68cb0db3ff75bb42947ded"}};
-const WORKER_ID = "dbadcc0495d2ef0b7fd0d0cd10b3bd3efd146fb2566987a9c5d0fb372091250c";
+const CORES = {"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":0,"digest":"95ce967b4c5ffa4d48f72f4792a4500d2030db67738cd2943437ad59ed3f7e9c"},"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":1,"digest":"1ac945f7217f95fe4bbc483cc581295f1bfbf28d451a39a9681e275fe7f34566"},"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":2,"digest":"1824e2e7005f413ece6272c314ebb2630c7c76349840a4233a90c10dc6509998"}};
+const WORKER_ID = "92fad714ced83b11fe0d708da26630226abf706c9693f8ac2442160e59252a9e";
 const CORE_CACHE = "fem-core-v1";
 const coreTransfers = new Map();
-const PAGES = ["/", "/2d/", "/3d/", "/previews/2d.webp", "/previews/3d.webp", "/favicon.svg", "/favicon.ico", "/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2", "/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg", "/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg", "/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg"].map(encodeURI);
+const coreNetworkReads = new Map();
+const PAGES = ["/bundles/YyNx58Nf-BBQLGaE.css", "/", "/2d/", "/3d/", "/previews/2d.webp", "/previews/2d-dark.webp", "/previews/3d.webp", "/previews/3d-dark.webp", "/favicon.svg", "/favicon.ico", "/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2", "/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg", "/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg", "/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg", "/🖼️assets/🔣️icons/🔎️viewing/🔲️maximize-2.svg", "/🖼️assets/👆️cursor/🖱️default/☀️light.svg", "/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg", "/🖼️assets/👆️cursor/👆️pointer/☀️light.svg", "/🖼️assets/👆️cursor/👆️pointer/🌙️dark.svg", "/🖼️assets/👆️cursor/🖱️default/✏️light-source.svg", "/🖼️assets/👆️cursor/🖱️default/🖋️dark-source.svg", "/🖼️assets/👆️cursor/👆️pointer/✏️light-source.svg", "/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg"].filter(Boolean).map(encodeURI);
+const PRECACHED_ASSETS = new Set(PAGES.filter(path => !path.endsWith("/")));
 const HASHED = /^\/(bundles|m-[0-9a-f]{12})\//;
 /** 🗃️ Adds what the copy does not hold yet. */
 const cacheName = path => HASHED.test(path) ? ASSETS : CACHE;
@@ -71,12 +73,28 @@ self.addEventListener("fetch", (event) => {
         hit = await cache.match(key);
       } catch {}
       if (hit?.headers.get("x-semio-core-sha256") === core.digest) return hit;
-      const original = controller ? await fetch(request, { signal: controller.signal }) : await fetch(request);
-      let response = original;
-      if (controller && original.body) {
-        const stream = new TransformStream();
-        writes.push(original.body.pipeTo(stream.writable, { signal: controller.signal }).catch(() => {}));
-        response = new Response(stream.readable, { status: original.status, statusText: original.statusText, headers: original.headers });
+      const networkKey = url.pathname + url.search;
+      const reads = coreNetworkReads.get(networkKey) ?? new Set();
+      const cacheMode = reads.size ? "no-store" : "default";
+      const read = {};
+      reads.add(read);
+      coreNetworkReads.set(networkKey, reads);
+      const release = () => {
+        reads.delete(read);
+        if (!reads.size && coreNetworkReads.get(networkKey) === reads) coreNetworkReads.delete(networkKey);
+      };
+      let response, original;
+      try {
+        original = await fetch(request, { signal: controller?.signal, cache: cacheMode });
+        response = original;
+        if (original.body) {
+          const stream = new TransformStream();
+          writes.push(original.body.pipeTo(stream.writable, { signal: controller?.signal }).catch(() => {}).finally(release));
+          response = new Response(stream.readable, { status: original.status, statusText: original.statusText, headers: original.headers });
+        } else release();
+      } catch (error) {
+        release();
+        throw error;
       }
       if (cache && original.status === 200 && !original.redirected) {
         try {
@@ -106,5 +124,5 @@ self.addEventListener("fetch", (event) => {
     }
     return response;
   });
-  event.respondWith(immutable ? kept().then((found) => found || fetched()) : fetched().catch(async (error) => (await kept()) || Promise.reject(error)));
+  event.respondWith(immutable || PRECACHED_ASSETS.has(url.pathname) ? kept().then((found) => found || fetched()) : fetched().catch(async (error) => (await kept()) || Promise.reject(error)));
 });

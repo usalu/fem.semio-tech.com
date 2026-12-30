@@ -7403,93 +7403,7 @@ let gen= (function* _initGenerator () {
   }
   _trampoline25.fnName = 'wasi:random/insecure-seed@0.2.12#insecureSeed';
   
-  const _trampoline26 = function(arg0, arg1, arg2, arg3) {
-    var ptr0 = (arg0 >>> 0) >>> 0;
-    var len0 = arg1;
-    var result0 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr0, len0));
-    var ptr1 = (arg2 >>> 0) >>> 0;
-    var len1 = arg3;
-    var result1 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr1, len1));
-    _debugLog('[iface="semio:framework/pure@1.0.0", function="log"] [Instruction::CallInterface] (sync, @ enter)');
-    const hostProvided = true;
-    
-    let parentTask;
-    let task;
-    let subtask;
-    
-    const createTask = () => {
-      const results = createNewCurrentTask({
-        componentIdx: -1,
-        isAsync: false,
-        entryFnName: 'log',
-        getCallbackFn: () => null,
-        callbackFnName: null,
-        errHandling: 'none',
-        callingWasmExport: false,
-      });
-      task = results[0];
-    };
-    
-    taskCreation: {
-      parentTask = getCurrentTask(
-      0,
-      _getGlobalCurrentTaskMeta(0)?.taskID,
-      )?.task;
-      
-      if (!parentTask) {
-        createTask();
-        break taskCreation;
-      }
-      
-      createTask();
-      
-      if (hostProvided) {
-        subtask = parentTask.getLatestSubtask();
-        if (!subtask) {
-          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
-        }
-        task.setParentSubtask(subtask);
-      }
-    }
-    
-    const started = task.enterSync();
-    let ret;
-    
-    
-    try {
-      _withGlobalCurrentTaskMeta({
-        componentIdx: task.componentIdx(),
-        taskID: task.id(),
-        fn: () => _trackHostOperation(() => log(result0, result1)),
-      })
-      ;
-    } catch (err) {
-      
-      _debugLog('[Instruction::CallInterface] error during sync call', {
-        taskID: task.id(),
-        subtaskID: task.getParentSubtask()?.id(),
-        err,
-      });
-      getOrCreateAsyncState(0).markTrapped(err);
-      task.setErrored(err);
-      task.reject(err);
-      task.exit();
-      throw err;
-      
-    }
-    
-    _debugLog('[iface="semio:framework/pure@1.0.0", function="log"][Instruction::Return]', {
-      funcName: 'log',
-      paramCount: 0,
-      async: false,
-      postReturn: false
-    });
-    task.resolve([ret]);
-    task.exit();
-  }
-  _trampoline26.fnName = 'semio:framework/pure@1.0.0#log';
-  
-  const _trampoline27 = async function(arg0) {
+  const _trampoline26 = async function(arg0) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-begin"] [Instruction::CallInterface] (async, @ enter)');
     const hostProvided = true;
     
@@ -7665,7 +7579,93 @@ let gen= (function* _initGenerator () {
     return taskRes;
     
   }
-  _trampoline27.fnName = 'semio:framework/pure@1.0.0#operationBegin';
+  _trampoline26.fnName = 'semio:framework/pure@1.0.0#operationBegin';
+  
+  const _trampoline27 = function(arg0, arg1, arg2, arg3) {
+    var ptr0 = (arg0 >>> 0) >>> 0;
+    var len0 = arg1;
+    var result0 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr0, len0));
+    var ptr1 = (arg2 >>> 0) >>> 0;
+    var len1 = arg3;
+    var result1 = TEXT_DECODER_UTF8.decode(new Uint8Array(memory0.buffer, ptr1, len1));
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="log"] [Instruction::CallInterface] (sync, @ enter)');
+    const hostProvided = true;
+    
+    let parentTask;
+    let task;
+    let subtask;
+    
+    const createTask = () => {
+      const results = createNewCurrentTask({
+        componentIdx: -1,
+        isAsync: false,
+        entryFnName: 'log',
+        getCallbackFn: () => null,
+        callbackFnName: null,
+        errHandling: 'none',
+        callingWasmExport: false,
+      });
+      task = results[0];
+    };
+    
+    taskCreation: {
+      parentTask = getCurrentTask(
+      0,
+      _getGlobalCurrentTaskMeta(0)?.taskID,
+      )?.task;
+      
+      if (!parentTask) {
+        createTask();
+        break taskCreation;
+      }
+      
+      createTask();
+      
+      if (hostProvided) {
+        subtask = parentTask.getLatestSubtask();
+        if (!subtask) {
+          throw new Error(`Missing subtask (in parent task [${parentTask.id()}]) for host import, has the import been lowered? (ensure asyncImports are set properly)`);
+        }
+        task.setParentSubtask(subtask);
+      }
+    }
+    
+    const started = task.enterSync();
+    let ret;
+    
+    
+    try {
+      _withGlobalCurrentTaskMeta({
+        componentIdx: task.componentIdx(),
+        taskID: task.id(),
+        fn: () => _trackHostOperation(() => log(result0, result1)),
+      })
+      ;
+    } catch (err) {
+      
+      _debugLog('[Instruction::CallInterface] error during sync call', {
+        taskID: task.id(),
+        subtaskID: task.getParentSubtask()?.id(),
+        err,
+      });
+      getOrCreateAsyncState(0).markTrapped(err);
+      task.setErrored(err);
+      task.reject(err);
+      task.exit();
+      throw err;
+      
+    }
+    
+    _debugLog('[iface="semio:framework/pure@1.0.0", function="log"][Instruction::Return]', {
+      funcName: 'log',
+      paramCount: 0,
+      async: false,
+      postReturn: false
+    });
+    task.resolve([ret]);
+    task.exit();
+  }
+  _trampoline27.fnName = 'semio:framework/pure@1.0.0#log';
   
   const _trampoline28 = function(arg0, arg1) {
     _debugLog('[iface="semio:framework/pure@1.0.0", function="operation-clock-us"] [Instruction::CallInterface] (sync, @ enter)');
@@ -17368,54 +17368,13 @@ let gen= (function* _initGenerator () {
     importFn: _trampoline25,
   },
   );
-  let trampoline26 = _trampoline26.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  let trampoline26 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
   null,
   {
     trampolineIdx: 26,
     componentIdx: 0,
     isAsync: false,
     isManualAsync: _trampoline26.manuallyAsync,
-    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline26,
-  },
-  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
-  null,
-  {
-    trampolineIdx: 26,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline26.manuallyAsync,
-    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
-    resultLowerFns: [],
-    hasResultPointer: false,
-    funcTypeIsAsync: false,
-    getCallbackFn: () => null,
-    getPostReturnFn: () => null,
-    isCancellable: false,
-    memoryIdx: 0,
-    stringEncoding: 'utf8',
-    getMemoryFn: () => memory0,
-    getReallocFn: undefined,
-    importFn: _trampoline26,
-  },
-  );
-  let trampoline27 = new WebAssembly.Suspending(_suspendingImport(0, _lowerImport.bind(
-  null,
-  {
-    trampolineIdx: 27,
-    componentIdx: 0,
-    isAsync: false,
-    isManualAsync: _trampoline27.manuallyAsync,
     paramLiftFns: [],
     resultLowerFns: [
     _lowerFlatResult({
@@ -17438,9 +17397,50 @@ let gen= (function* _initGenerator () {
     stringEncoding: 'utf8',
     getMemoryFn: () => memory0,
     getReallocFn: undefined,
-    importFn: _trampoline27,
+    importFn: _trampoline26,
   },
   ), false, false, false));
+  let trampoline27 = _trampoline27.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 27,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline27.manuallyAsync,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
+    resultLowerFns: [],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline27,
+  },
+  ), false, false, false)) : _lowerImportBackwardsCompat.bind(
+  null,
+  {
+    trampolineIdx: 27,
+    componentIdx: 0,
+    isAsync: false,
+    isManualAsync: _trampoline27.manuallyAsync,
+    paramLiftFns: [_liftFlatStringAny,_liftFlatStringAny],
+    resultLowerFns: [],
+    hasResultPointer: false,
+    funcTypeIsAsync: false,
+    getCallbackFn: () => null,
+    getPostReturnFn: () => null,
+    isCancellable: false,
+    memoryIdx: 0,
+    stringEncoding: 'utf8',
+    getMemoryFn: () => memory0,
+    getReallocFn: undefined,
+    importFn: _trampoline27,
+  },
+  );
   let trampoline28 = _trampoline28.manuallyAsync ? new WebAssembly.Suspending(_suspendingImport(0, _lowerImportBackwardsCompat.bind(
   null,
   {
@@ -21642,10 +21642,10 @@ let gen= (function* _initGenerator () {
       },
       'semio:framework/pure@1.0.0': {
         'actor-execution-clock-us': exports0['5'],
-        log: exports0['1'],
+        log: exports0['2'],
         'now-ms': Object.assign(_guardTrap(0, trampoline1, false), { _jcoMaySuspend: false }),
         'operation-allocation': trampoline7,
-        'operation-begin': exports0['2'],
+        'operation-begin': exports0['1'],
         'operation-clock-us': exports0['3'],
         'operation-finish': trampoline3,
         'operation-progress': trampoline4,
@@ -21726,7 +21726,7 @@ let gen= (function* _initGenerator () {
       '': {
         $imports: exports0.$imports,
         '0': Object.assign(_guardTrap(0, trampoline25, false), { _jcoMaySuspend: false }),
-        '1': Object.assign(_guardTrap(0, trampoline26, false), { _jcoMaySuspend: false }),
+        '1': trampoline26,
         '10': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
         '11': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
         '12': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline35), true), { _jcoMaySuspend: false }),
@@ -21737,7 +21737,7 @@ let gen= (function* _initGenerator () {
         '17': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline40), true), { _jcoMaySuspend: false }),
         '18': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline32), true), { _jcoMaySuspend: false }),
         '19': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline41), true), { _jcoMaySuspend: false }),
-        '2': trampoline27,
+        '2': Object.assign(_guardTrap(0, trampoline27, false), { _jcoMaySuspend: false }),
         '20': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline42), true), { _jcoMaySuspend: false }),
         '21': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline42), true), { _jcoMaySuspend: false }),
         '22': Object.assign(_guardTrap(0, _guardMayLeave(0, trampoline43), true), { _jcoMaySuspend: false }),
