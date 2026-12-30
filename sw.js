@@ -1,10 +1,11 @@
 /** 📴️ Keeps an offline copy and revalidates mutable URLs before using the browser’s HTTP cache. */
-const CACHE = "fem-10f7ebbbb3f5";
-const ARTIFACT = "0dcb5fd62677";
+const CACHE = "fem-52668028da5c";
+const ARTIFACT = "0ead9177416d";
 const ASSETS = "fem-assets-" + ARTIFACT;
-const CORES = {"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":0,"digest":"95ce967b4c5ffa4d48f72f4792a4500d2030db67738cd2943437ad59ed3f7e9c"},"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":1,"digest":"1ac945f7217f95fe4bbc483cc581295f1bfbf28d451a39a9681e275fe7f34566"},"/m-0dcb5fd62677/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=dbff7c6b4cd51acae40d049cff625e4e":{"slot":2,"digest":"1824e2e7005f413ece6272c314ebb2630c7c76349840a4233a90c10dc6509998"}};
-const WORKER_ID = "92fad714ced83b11fe0d708da26630226abf706c9693f8ac2442160e59252a9e";
+const CORES = {"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":0,"digest":"779250fc2bc70643ed8e9005e0a95185b40d7499c22a7deb267adf2e6caa63cb"},"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":1,"digest":"64ffc2c840132fd7cfa7c6a9af7815537343204c8a56b2ee9306c6fd56c68838"},"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":2,"digest":"3749bb0f6594c9b273122667d877db7da0cb200252bfc5f2edc5c87988ae6913"}};
+const WORKER_ID = "6fed693a10bf86d216ece77e2d9e1d583ab9bb4dc8a19b8a5064ec8894084f11";
 const CORE_CACHE = "fem-core-v1";
+const CORE_PATHS = new Map(Object.entries(CORES).map(([url, core]) => [url.split("?")[0], core]));
 const coreTransfers = new Map();
 const coreNetworkReads = new Map();
 const PAGES = ["/bundles/YyNx58Nf-BBQLGaE.css", "/", "/2d/", "/3d/", "/previews/2d.webp", "/previews/2d-dark.webp", "/previews/3d.webp", "/previews/3d-dark.webp", "/favicon.svg", "/favicon.ico", "/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2", "/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg", "/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg", "/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg", "/🖼️assets/🔣️icons/🔎️viewing/🔲️maximize-2.svg", "/🖼️assets/👆️cursor/🖱️default/☀️light.svg", "/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg", "/🖼️assets/👆️cursor/👆️pointer/☀️light.svg", "/🖼️assets/👆️cursor/👆️pointer/🌙️dark.svg", "/🖼️assets/👆️cursor/🖱️default/✏️light-source.svg", "/🖼️assets/👆️cursor/🖱️default/🖋️dark-source.svg", "/🖼️assets/👆️cursor/👆️pointer/✏️light-source.svg", "/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg"].filter(Boolean).map(encodeURI);
@@ -12,7 +13,7 @@ const PRECACHED_ASSETS = new Set(PAGES.filter(path => !path.endsWith("/")));
 const HASHED = /^\/(bundles|m-[0-9a-f]{12})\//;
 /** 🗃️ Adds what the copy does not hold yet. */
 const cacheName = path => HASHED.test(path) ? ASSETS : CACHE;
-const keep = paths => Promise.all(paths.map(async path => {
+const keep = paths => Promise.all([...new Set(paths)].filter(path => !CORE_PATHS.has(path)).map(async path => {
   const cache = await caches.open(cacheName(path));
   return (await cache.match(path, { ignoreVary: true })) || cache.add(new Request(path, { cache: HASHED.test(path) ? "default" : "no-cache" }));
 })).catch(() => {});
@@ -52,9 +53,10 @@ self.addEventListener("fetch", (event) => {
   const request = event.request, url = new URL(request.url);
   const probe = request.method === "HEAD";
   if ((request.method !== "GET" && !probe) || url.origin !== self.location.origin || request.headers.has("range")) return;
-  const core = !probe && Object.hasOwn(CORES, url.pathname + url.search) && CORES[url.pathname + url.search];
+  const core = !probe && (url.search ? CORES[url.pathname + url.search] : CORE_PATHS.get(url.pathname));
   if (core && Number.isInteger(core.slot) && core.slot >= 0 && core.slot < 3 && /^[0-9a-f]{64}$/.test(core.digest)) {
     const writes = [];
+    const reload = request.cache === "reload";
     const client = event.clientId;
     const controller = client ? new AbortController() : null;
     const active = client ? coreTransfers.get(client) ?? new Set() : null;
@@ -70,12 +72,12 @@ self.addEventListener("fetch", (event) => {
       const key = new URL(`/.semio-core/slot/${core.slot}`, self.location.origin).href;
       try {
         cache = await caches.open(CORE_CACHE);
-        hit = await cache.match(key);
+        if (!reload) hit = await cache.match(key);
       } catch {}
       if (hit?.headers.get("x-semio-core-sha256") === core.digest) return hit;
-      const networkKey = url.pathname + url.search;
+      const networkKey = url.pathname;
       const reads = coreNetworkReads.get(networkKey) ?? new Set();
-      const cacheMode = reads.size ? "no-store" : "default";
+      const cacheMode = reads.size ? "no-store" : reload ? "reload" : "default";
       const read = {};
       reads.add(read);
       coreNetworkReads.set(networkKey, reads);
