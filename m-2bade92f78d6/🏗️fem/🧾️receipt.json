@@ -1,0 +1,13 @@
+{
+  "schema": "semio.plugin.component-receipt/v1",
+  "pluginId": "fem",
+  "packageId": "semio:fem",
+  "profile": "prototype",
+  "target": "wasm32-wasip2",
+  "wasmSha256": "01e2361031d6708a3417286edca1a7b6fc786ba9a050e6e7b43c1d10e0e4d255",
+  "wasmBytes": 117181973,
+  "semanticDescriptorSha256": "dc13506e4aeba4dd0df33a99a7f0e971934d65310ee05e76c30d7d36c86d521c",
+  "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
+  "sourceTreeDigest": "6d01d8a10dfa1f80ee7cb6f7a620c370bc8e3b53313a885f5e077eabd1ee935d",
+  "provenanceSha256": "0f468392058143a161b6cde3febe7ef39191cc95f694ceda5c350c0292287fed"
+}

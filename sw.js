@@ -1,14 +1,15 @@
 /** 📴️ Keeps an offline copy and revalidates mutable URLs before using the browser’s HTTP cache. */
-const CACHE = "fem-52668028da5c";
-const ARTIFACT = "0ead9177416d";
+const CACHE = "fem-5b11f16fd603";
+const ARTIFACT = "031978a16dac";
 const ASSETS = "fem-assets-" + ARTIFACT;
-const CORES = {"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":0,"digest":"779250fc2bc70643ed8e9005e0a95185b40d7499c22a7deb267adf2e6caa63cb"},"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":1,"digest":"64ffc2c840132fd7cfa7c6a9af7815537343204c8a56b2ee9306c6fd56c68838"},"/m-0ead9177416d/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=3444e51bd568674466bbb74f45c82c0f":{"slot":2,"digest":"3749bb0f6594c9b273122667d877db7da0cb200252bfc5f2edc5c87988ae6913"}};
-const WORKER_ID = "6fed693a10bf86d216ece77e2d9e1d583ab9bb4dc8a19b8a5064ec8894084f11";
+const MODULE_PREFIXES = ["/m-2bade92f78d6/","/m-c90634067edd/"];
+const CORES = {"/m-2bade92f78d6/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=01e2361031d6708a3417286edca1a7b6":{"slot":0,"digest":"ee1c8537ea018b8fc42306e1118ebb0f7387901793cae8e65a8723a920e96c80","dimension":"2d","cacheKey":"/.semio-core/2d/slot/0"},"/m-2bade92f78d6/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=01e2361031d6708a3417286edca1a7b6":{"slot":1,"digest":"9c660658bd66f22d70c9652fedf803bfcf2258b0953137918575455c03443656","dimension":"2d","cacheKey":"/.semio-core/2d/slot/1"},"/m-2bade92f78d6/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=01e2361031d6708a3417286edca1a7b6":{"slot":2,"digest":"03c077980747bf07eace5975406f8c3680f811ee54942443324baf4c2803f87a","dimension":"2d","cacheKey":"/.semio-core/2d/slot/2"},"/m-c90634067edd/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core.wasm.gz.bin?h=1972415aad7338ffaf1d56f5ba73e2eb":{"slot":0,"digest":"a08929b8d9a5209d5b733e6c046901a5922febaed2a437904ce8e4abfac10545","dimension":"3d","cacheKey":"/.semio-core/slot/0"},"/m-c90634067edd/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core2.wasm.gz.bin?h=1972415aad7338ffaf1d56f5ba73e2eb":{"slot":1,"digest":"9c660658bd66f22d70c9652fedf803bfcf2258b0953137918575455c03443656","dimension":"3d","cacheKey":"/.semio-core/slot/1"},"/m-c90634067edd/%F0%9F%8F%97%EF%B8%8Ffem/semio_hub_fem_component.core3.wasm.gz.bin?h=1972415aad7338ffaf1d56f5ba73e2eb":{"slot":2,"digest":"03c077980747bf07eace5975406f8c3680f811ee54942443324baf4c2803f87a","dimension":"3d","cacheKey":"/.semio-core/slot/2"}};
+const WORKER_ID = "e5871eac348f6eb78d6ba3c3ed821334e936a9b0b9e89f4ee35da63c32d80739";
 const CORE_CACHE = "fem-core-v1";
 const CORE_PATHS = new Map(Object.entries(CORES).map(([url, core]) => [url.split("?")[0], core]));
 const coreTransfers = new Map();
 const coreNetworkReads = new Map();
-const PAGES = ["/bundles/YyNx58Nf-BBQLGaE.css", "/", "/2d/", "/3d/", "/previews/2d.webp", "/previews/2d-dark.webp", "/previews/3d.webp", "/previews/3d-dark.webp", "/favicon.svg", "/favicon.ico", "/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2", "/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg", "/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg", "/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg", "/🖼️assets/🔣️icons/🔎️viewing/🔲️maximize-2.svg", "/🖼️assets/👆️cursor/🖱️default/☀️light.svg", "/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg", "/🖼️assets/👆️cursor/👆️pointer/☀️light.svg", "/🖼️assets/👆️cursor/👆️pointer/🌙️dark.svg", "/🖼️assets/👆️cursor/🖱️default/✏️light-source.svg", "/🖼️assets/👆️cursor/🖱️default/🖋️dark-source.svg", "/🖼️assets/👆️cursor/👆️pointer/✏️light-source.svg", "/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg"].filter(Boolean).map(encodeURI);
+const PAGES = ["/bundles/CiO6UdRy97IjC_uG.css", "/", "/2d/", "/3d/", "/previews/2d.webp", "/previews/2d-dark.webp", "/previews/3d.webp", "/previews/3d-dark.webp", "/favicon.svg", "/favicon.ico", "/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2", "/🖼️assets/🔣️icons/🔷️shapes/⬜️square.svg", "/🖼️assets/🔣️icons/🔷️shapes/🧊️cube.svg", "/🖼️assets/🔣️icons/🧭️navigation/↗️square-arrow-up-right.svg", "/🖼️assets/🔣️icons/🔎️viewing/🔲️maximize-2.svg", "/🖼️assets/👆️cursor/🖱️default/☀️light.svg", "/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg", "/🖼️assets/👆️cursor/👆️pointer/☀️light.svg", "/🖼️assets/👆️cursor/👆️pointer/🌙️dark.svg", "/🖼️assets/👆️cursor/🖱️default/✏️light-source.svg", "/🖼️assets/👆️cursor/🖱️default/🖋️dark-source.svg", "/🖼️assets/👆️cursor/👆️pointer/✏️light-source.svg", "/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg"].filter(Boolean).map(encodeURI);
 const PRECACHED_ASSETS = new Set(PAGES.filter(path => !path.endsWith("/")));
 const HASHED = /^\/(bundles|m-[0-9a-f]{12})\//;
 /** 🗃️ Adds what the copy does not hold yet. */
@@ -27,7 +28,7 @@ async function retireCaches() {
       const previous = await caches.open(name);
       for (const request of await previous.keys()) {
         const { origin, pathname } = new URL(request.url);
-        if (origin !== self.location.origin || (!pathname.startsWith("/bundles/") && !pathname.startsWith("/m-" + ARTIFACT + "/"))) continue;
+        if (origin !== self.location.origin || (!pathname.startsWith("/bundles/") && !MODULE_PREFIXES.some(prefix => pathname.startsWith(prefix)))) continue;
         if (await assets.match(pathname, { ignoreVary: true })) continue;
         const response = await previous.match(request, { ignoreVary: true });
         if (response?.ok) await assets.put(pathname, response);
@@ -69,7 +70,7 @@ self.addEventListener("fetch", (event) => {
     }
     const task = (async () => {
       let cache, hit;
-      const key = new URL(`/.semio-core/slot/${core.slot}`, self.location.origin).href;
+      const key = new URL(core.cacheKey ?? `/.semio-core/slot/${core.slot}`, self.location.origin).href;
       try {
         cache = await caches.open(CORE_CACHE);
         if (!reload) hit = await cache.match(key);
